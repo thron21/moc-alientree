@@ -1,0 +1,22 @@
+{
+  "title": "Alien Tree",
+  "eyebrow": "Chief Ara MOC · version 0.2 · braided-trunk tree on a floating island",
+  "intro": "3,486 pieces. Steps 1-8 build the floating rock island, 9 the hollow trunk core, 10-15 the six braided strands of 65473 elbows (push the 32062 axle halfway in, turn the next elbow to match, press it home), 16 the inner limbs, 17-26 the ten leaf platforms with their leaves and gem lanterns, and 27-29 the ferns, flowers and dangling roots. Lime pieces are hidden: use any colour.",
+  "storage_prefix": "alientree1",
+  "sections": [
+    { "id": "a", "name": "Alien Tree", "model": "alien-tree-stepped.ldr" }
+  ],
+  "ldraw_library": "/tmp/claude-0/s/391151286745/scratchpad/ldraw/ldraw",
+  "leocad": "leocad",
+  "parts_panel": true,
+  "build_in_3d": true,
+  "max_per_substep": 14,
+  "order": "file",
+  "camera": { "azimuth": 35, "elevation": 33, "fov": 30, "px_per_stud": "auto", "max_render_px": 3000 },
+  "frame": [900, 620],
+  "background": "#D5C7AC",
+  "pale": "#C9CFDA",
+  "jpeg_quality": 74,
+  "output": "site",
+  "work": "/tmp/claude-0/s/391151286745/scratchpad/kitwork"
+}
