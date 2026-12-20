@@ -76,8 +76,11 @@ def view_for(ph, parts):
     if ph in ('base', 'ground'): return -35, 34
     c = np.mean([p['pos'] for p in parts], axis=0)
     if np.hypot(c[0], c[2]) < 60: return -35, 26 if ph == 'trunk' else 40
-    lon = math.degrees(math.atan2(c[0], -(-c[2])))     # LDraw z -> three.js -z, camera on that side
+    lon = math.degrees(math.atan2(c[0], -c[2]))        # LDraw z -> three.js -z: camera on the parts' side
     lon = min(QUAD, key=lambda q: abs((q - lon + 180) % 360 - 180))
+    secs = {p['sec'] for p in parts}
+    if all(s.startswith('Canopy: hanging') for s in secs): return lon, 4             # lanterns hang under the platform
+    if all(s.startswith('Canopy: leaf pads hung') for s in secs): return lon, 10      # pads under the rim
     return lon, (22 if ph == 'trunk' else 38)
 
 steps = []; done = 0

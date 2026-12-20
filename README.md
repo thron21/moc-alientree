@@ -11,7 +11,7 @@ Starting renders, verified LEGO parts pass, and SNOT Bot technique notes for Jas
 - `model/alien-tree-rebrickable.csv` — Rebrickable BOM for v0.2
 - `renders/ldraw-v0.2/` — v0.2 rendered from the four reference angles
 - `docs/build_v0.2_notes.md` — what changed, how the strands are solved, known limits
-- `instructions/alien-tree-instructions.pdf` — building instructions, 98 pages / 183 steps (see `instructions/README.md`)
+- `instructions/index.html` — HTML instruction booklet (MOC Pipeline format, self-contained, one step per screen, 183 steps); printable PDF alongside (see `instructions/README.md`)
 - `viewer/` — web 3D viewer (index.html + model.json)
 - v0.1 kept: `model/alien-tree-v0.1.ldr`, `renders/ldraw-v0.1/`, `docs/build_v0.1_notes.md`
 - `tools/` — generator, renderer, BOM exporter

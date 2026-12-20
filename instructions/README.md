@@ -1,34 +1,35 @@
 # Alien Tree: building instructions
 
-**[alien-tree-instructions.pdf](alien-tree-instructions.pdf)**: 98 pages, 183 steps, 3,486 pieces (LDraw build v0.2).
+**[index.html](index.html)** is the instruction booklet in the MOC Pipeline format. It is one self-contained file of about 23 MB.
 
-| Pages | Contents |
-|---|---|
-| 1 | Cover |
-| 2 | Build overview: section index and four views |
-| 3–94 | Steps 1–183, two per page |
-| 95–98 | Parts list |
+- **Front pages:** a cover, a colour key, a full parts inventory (3,486 pieces in 136 lots), then a contents page with links to the start of each section.
+- **One step per screen,** 183 steps. Each has a large step number, the section name, a progress bar, and a pale-blue callout box listing every new part with its quantity, part ID and colour name. New parts are outlined in red, and a red "turn the model" note appears when the view changes.
+- **Navigation:** pages snap into place as you scroll. The ← / Contents / → buttons are plain links, so it works in the pipeline app's preview with scripts off. Opened on its own, the arrow keys and space bar also page through it.
+- **Layout:** on an iPad in landscape the parts sit beside the picture; in portrait or on a phone they stack above it.
+
+**[alien-tree-instructions.pdf](alien-tree-instructions.pdf)** is a printable version, two steps per page.
 
 Build order:
-1. Island base: frame, rock walls, hidden deck, rim, moss and path, rock chips (steps 1–39).
-2. Trunk core (40).
-3. Braided strands (45).
-4. Inner limbs (63).
-5. Leaf platforms 1–10, each followed by its own leaves and lanterns (70–177).
-6. Ferns, crystals, flowers and dangling roots (178–183).
+1. Island base: frame, rock walls, hidden deck, rim, moss and path, rock chips.
+2. Trunk core.
+3. Braided strands.
+4. Inner limbs.
+5. Leaf platforms 1–10, each followed by its own leaves and lanterns.
+6. Ferns, crystals, flowers and dangling roots.
 
 ## How it's made
 
-The instructions are generated from `model/alien-tree.ldr`, so they stay in step with the model.
+The booklet is generated from `model/alien-tree.ldr`, so it stays in step with the model.
 
 ```
-python3 tools/instructions/stepper.py model/alien-tree.ldr instructions/steps.json        # build order + step split
-node    tools/instructions/glrender.js three.min.js viewer/model.json instructions/steps.json RENDERS  # WebGL renders
-python3 tools/instructions/booklet.py LDRAWDIR model/alien-tree.ldr instructions/steps.json RENDERS OUT
+python3 tools/instructions/stepper.py model/alien-tree.ldr instructions/steps.json        # build order + step split + cameras
+node    tools/instructions/glrender.js three.min.js viewer/model.json instructions/steps.json RENDERS  # WebGL renders (~6 min)
+python3 tools/instructions/booklet_html.py LDRAWDIR model/alien-tree.ldr instructions/steps.json RENDERS instructions/index.html
+python3 tools/instructions/booklet.py LDRAWDIR model/alien-tree.ldr instructions/steps.json RENDERS OUT    # optional print layout
 node    tools/instructions/make_pdf.js OUT alien-tree-instructions.pdf
 ```
 
-`three.min.js` comes from `npm install three@0.128.0`. The renders use headless Chromium (Playwright) with SwiftShader. A full run takes about 12 minutes.
+`three.min.js` comes from `npm install three@0.128.0`. The renders use headless Chromium (Playwright) with SwiftShader.
 
 ## Before building from these
 
