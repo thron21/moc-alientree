@@ -13,7 +13,7 @@ from instr_render import Lib
 
 lib = Lib(sys.argv[1])
 SECTION = [('Base', 'Base'), ('Ground', 'Ground'), ('Trunk', 'Trunk & roots'), ('Roots', 'Trunk & roots'),
-           ('Limbs', 'Limbs & canopy frame'), ('Canopy: hanging', 'Lanterns'), ('Canopy', 'Leaves')]
+           ('Limbs', 'Limbs & canopy frame'), ('Canopy: platform', 'Limbs & canopy frame'), ('Canopy: hanging', 'Lanterns'), ('Canopy', 'Leaves')]
 groups, inst, used = [], [], {}
 group = 'Base'
 for line in open(sys.argv[2]):
