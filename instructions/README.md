@@ -1,35 +1,35 @@
 # Alien Tree: building instructions
 
-**[index.html](index.html)** is the instruction booklet in the MOC Pipeline format. It is one self-contained file of about 23 MB.
+**[index.html](index.html)** is the interactive instructions page, laid out like the Mountain Base set. Open it with `viewer.js`, `model.json` and `img/` beside it; it needs a local web server or GitHub Pages, not `file://`.
 
-- **Front pages:** a cover, a colour key, a full parts inventory (3,486 pieces in 136 lots), then a contents page with links to the start of each section.
-- **One step per screen,** 183 steps. Each has a large step number, the section name, a progress bar, and a pale-blue callout box listing every new part with its quantity, part ID and colour name. New parts are outlined in red, and a red "turn the model" note appears when the view changes.
-- **Navigation:** pages snap into place as you scroll. The ← / Contents / → buttons are plain links, so it works in the pipeline app's preview with scripts off. Opened on its own, the arrow keys and space bar also page through it.
-- **Layout:** on an iPad in landscape the parts sit beside the picture; in portrait or on a phone they stack above it.
+- **Layout:** 29 numbered steps grouped into Island base, Trunk, Canopy and Ground detail. Each step has an overview picture and is split into lettered sub-steps of up to 14 pieces, 352 sub-steps in all.
+- **Sub-step card:** the picture shows earlier pieces in pale blue-grey, new pieces in full colour, and a red box where they go. Beside it is a tick list with one row per piece: thumbnail, name, part ID, colour, and placement (direction from the trunk, studs out, plates up). **Show** outlines that piece on the picture. Ticks are saved in the browser.
+- **3D view:** a button on every sub-step opens the build so far in full-screen 3D (three.js). Drag to turn, pinch to zoom. Earlier pieces are faded, this sub-step is in colour, and the next piece to place glows yellow. **Tick piece** ticks it and moves on; **Prev** and **Next** step through the whole build.
+- **Parts list:** the full list is at the end.
 
-**[alien-tree-instructions.pdf](alien-tree-instructions.pdf)** is a printable version, two steps per page.
-
-Build order:
-1. Island base: frame, rock walls, hidden deck, rim, moss and path, rock chips.
-2. Trunk core.
-3. Braided strands.
-4. Inner limbs.
-5. Leaf platforms 1–10, each followed by its own leaves and lanterns.
-6. Ferns, crystals, flowers and dangling roots.
+Other versions:
+- **[booklet.html](booklet.html):** the earlier MOC Pipeline booklet, one self-contained file, one step per screen, 183 steps.
+- **[alien-tree-instructions.pdf](alien-tree-instructions.pdf):** a printable version, two steps per page.
 
 ## How it's made
 
-The booklet is generated from `model/alien-tree.ldr`, so it stays in step with the model.
+The pages are generated from `model/alien-tree.ldr`, so they stay in step with the model.
 
 ```
-python3 tools/instructions/stepper.py model/alien-tree.ldr instructions/steps.json        # build order + step split + cameras
-node    tools/instructions/glrender.js three.min.js viewer/model.json instructions/steps.json RENDERS  # WebGL renders (~6 min)
-python3 tools/instructions/booklet_html.py LDRAWDIR model/alien-tree.ldr instructions/steps.json RENDERS instructions/index.html
-python3 tools/instructions/booklet.py LDRAWDIR model/alien-tree.ldr instructions/steps.json RENDERS OUT    # optional print layout
-node    tools/instructions/make_pdf.js OUT alien-tree-instructions.pdf
+python3 tools/instructions/stepper3d.py model/alien-tree.ldr instructions/substeps.json     # steps, sub-steps, cameras
+node    tools/instructions/glrender3d.js three.min.js viewer/model.json instructions/substeps.json RENDERS   # ~25 min
+python3 tools/instructions/book3d.py LDRAWDIR model/alien-tree.ldr instructions/substeps.json RENDERS instructions
+cp tools/instructions/viewer3d.js instructions/viewer.js; cp viewer/model.json instructions/
 ```
 
-`three.min.js` comes from `npm install three@0.128.0`. The renders use headless Chromium (Playwright) with SwiftShader.
+Each sub-step is rendered in three passes:
+- colour;
+- part IDs, which give the edge lines;
+- the new pieces only, which give the red box and the per-piece outlines (so a piece hidden behind others still shows where it goes).
+
+`three.min.js` comes from `npm install three@0.128.0`, and the renders use headless Chromium (Playwright) with SwiftShader. The page itself loads three.js 0.160.0 from jsDelivr.
+
+The older booklet and PDF come from `stepper.py`, `glrender.js`, `booklet_html.py`, `booklet.py` and `make_pdf.js`.
 
 ## Before building from these
 
