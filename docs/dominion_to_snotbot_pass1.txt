@@ -1,0 +1,62 @@
+TREE MOC - DOMINION STARTING PASS (Step 4-5)
+New Tree MOC. I reviewed Jason's 4 starting renders (high 3/4, opposite 3/4, front 3/4, side 3/4). No repo yet. Text only. All part IDs below were checked on Rebrickable.
+
+REPAIR LOG (AI-render / buildability findings: item - problem - suggested fix)
+1. Trunk strands - smooth, seamless twisted ropes with fine bark grooves; no real part twists like that - build each strand from jointed curved segments: 65473 45-degree elbows or 25214 90-degree elbows on 32062 axles (T511), or chained 40378/40379/80497 tail sections (T897), round a hidden core.
+2. Trunk twist - several strands braid and rotate as they rise - offset each segment a few degrees per course, or use angle connectors (32034, T983) in the spine; keep the core hollow.
+3. Roots - smooth tapering fingers that split, curl and run over the ground - use 80497, 43892, 40379, 13564 and 53451 for fingers, 42022/30099/18653 curved bricks for buttresses (T892), 35044 quarter-circle plates for bends (T894).
+4. Roots dangling over the rock edge - fluid, thin, smoothly tapering tips - chain 40379/13564 tips and hook them over the edge (T897).
+5. Wrapped vine on trunk - ribbed continuous spiral - chain bent whips 88704 (green) around the strands; reddish-brown 61975 coiled whip for hanging loops.
+6. Curly fiddlehead shoots in canopy and on floor - smooth curls - use 28870 and 1997 curled vines with bar, plus 15279 grass stems.
+7. Canopy - dense, blended multi-tone leaf mass - layer 2417 and 2423 leaf pads with 19119 6-stem clusters and 32607 3-leaf plates, pinned with 24855/68211 (T492, T513, T996).
+8. Hanging lanterns - smooth faceted teardrops with no hanger - 30153 trans-bright-green gem (or 30385) with black 98138 cap, hung from 48729b or 11090 clip on a bar.
+9. Crystal cluster on left - one smooth faceted mass - build as a cluster of 10178 trans-bright-green stepped crystals plus 30385.
+10. Rock base edge - mixed grey, tan and brown facets, some smooth - SNOT rock core (4733, 87087, 11211) clad in 3040b, 54200, 85984 slopes and 43722/43723 wedges (T820, T481, T377, T105).
+11. Stepped stone path - irregular tan/olive steps - plates and 3069b tiles with 15573 jumpers for half-stud shifts.
+12. Base interior - not visible - keep hollow, Lime 27 hidden filler, regular bricks 2x4 max, plates any size.
+
+TECHNIQUE LIST (existing T-IDs from snot-bot-notes; new ideas described, not numbered)
+Trunks:
+- T511 s-curved trunk of elbow tubes on short axles: 25214 + 32062.
+- T983 crooked trunk from stacked Technic angle connectors #2/#3: 32034, 32016, 32062.
+- T78 branching tree armature with big curved roots: Technic angle connectors, 65473, 80497, 67361.
+- T489 bendable trunk of side-stud sleeves on a flex tube: 4733 sleeves on 75c16.
+- T436 / T657 giant oak 6x6 SNOT cylinder trunk on bracket cubes: 99207, 26604, 15068.
+- T890 trunk spine of stacked 2x2 cubes with studs on all four sides: 99207, 11211, 3022.
+- T300 hollow root-flared trunk with clip-on leaf clusters.
+- T426 flared trunk foot from steep and inverted slopes: 4460a, 60481, 2449.
+Roots:
+- T892 root buttresses from big inverted curves on long plates: 30099, 4477, 50950.
+- T894 curved root feet and branch bends from 4x4 quarter-circle plates: 35044.
+- T895 hinge bricks as angled side mount for a root module: 3937 + 3938.
+- T897 hanging aerial roots from chained creature tail sections: 40378, 40379, 80497, 13564.
+- T414 root-petal shells stood on edge; T490 flared root base in a socket; T928 root flare of four curved slopes on a four-side-stud brick; T476 claw plates 27261 as root shards.
+Bark: T415 bark planks; T416 moss-skin panels.
+Branches:
+- T427 spreading branches from arch bricks: 88292, 13965.
+- T420 branch arms of curved tail pieces on side-stud bricks with vines and leaf rosettes.
+- T157 flowering canopy on Technic-plate branches: 32124, 15461.
+- T666 angled trees from pin connectors and angle connectors: 62462, 32013, 32192.
+- T891 Technic sockets hidden in the spine to plug in limbs.
+Foliage:
+- T492 leaf clusters of two 6-stem plants locked with a twig pin: 19119, 24855, 32607.
+- T513 6-stem foliage linked by angled bars: 19119, 65578, 32607.
+- T996 leaf plates pinned into open-stud branch tips: 35480, 77845, 68211, 2417, 2423.
+- T824 whip vines and bar-holder leaf clusters; T251 offset 4-way SNOT core bush; T317 stacked plates as foliage underlayer; T513/T826 floral puffs.
+Ferns and vines: T244 bracken frond on an axle; T253 serpentine vine creeper; T289 climbing ivy; T725 tendrils from elbow tubes, horns and whips.
+Lanterns: T177 chain-and-clip fairy-light string; T49 clip-cage lantern. No entry found for a hanging faceted crystal drop.
+Crystals: T543 crystal spikes threaded onto short axles.
+Rockwork and ground:
+- T820 multi-pitch SNOT rockwork with foliage accents: 4733, 87087, 11211, slopes.
+- T377 mixed-pitch slope rockwork; T481 straight/curved slope mix with cheese-slope fill; T478 1-wide wedges at corners; T105 matched wedge plates for organic ground.
+- T74 moss caps and flower dots on rock edges; T195 cliff with leaf-plate seams; T638/T639 SNOT rock spire and panel; T166 moss-covered steps.
+Core: T13 hollow ladder-frame base; T16 hidden-colour internals (Lime 27 here).
+
+NEW TECHNIQUES NEEDED (plain words, unnumbered):
+- Braided twisted trunk: several jointed elbow or tail-segment strands wound round a hollow Technic/bracket spine, each strand offset so the seams spiral.
+- Wrapped ribbed vine: bent whips chained and clipped around the trunk strands.
+- Hanging glowing crystal drop: faceted gem with a round-tile cap hung from a clip on a branch bar.
+- Roots spilling over a rock edge: chained tapering tail tips hooked over the rim.
+
+ASK TO SNOT BOT
+Please match these against snot-bot-notes and return matched T-IDs and build notes for: (1) twisted/braided trunk, (2) sprawling and dangling roots, (3) dense multi-tone canopy, (4) hanging lanterns, (5) SNOT rockwork base. Flag gaps as NEEDS ENTRY with part IDs and category. You own any new numbering.
