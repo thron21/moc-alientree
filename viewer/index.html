@@ -1,0 +1,113 @@
+<title>Alien Tree viewer</title>
+<meta name="claude:search" content="An interactive 3D viewer for a LEGO alien tree MOC built in LDraw. Drag to orbit, pinch or scroll to zoom, and switch sections such as leaves, canopy frame, trunk and base on or off to see inside. Shows a twisted brown trunk, a wide green leaf canopy, hanging gem lanterns and a rocky island base.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dfeee6,#0d1712);--bg2:light-dark(#f7fbf8,#1a2a22);--ink:light-dark(#122018,#e6f2ea);--mut:light-dark(#4c5f54,#9fb5a8);--chip:light-dark(#ffffffd9,#16241cd9);--acc:#2fbf5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 20%,var(--bg2),var(--bg));color:var(--ink);font:16px/1.4 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:700}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:16px;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid light-dark(#0001,#fff2);background:var(--chip);color:var(--ink);backdrop-filter:blur(8px);cursor:pointer}
+button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lbl{font-size:13px;color:var(--mut);align-self:center;margin-right:2px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<canvas id="c"></canvas>
+<header><h1>Alien Tree</h1><p id="sub">LDraw build v0.1 · drag to orbit, pinch to zoom</p></header>
+<div id="load">Loading model…</div>
+<nav>
+  <div class="row" id="views"><span class="lbl">View</span></div>
+  <div class="row" id="secs"><span class="lbl">Show</span></div>
+</nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const load = document.getElementById('load');
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1, 10, 20000);
+const ctl = new THREE.OrbitControls(cam, canvas);
+ctl.enableDamping = true; ctl.target.set(0, 330, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445544, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75); sun.position.set(-0.6, 1, 0.8); scene.add(sun);
+const root = new THREE.Group(); root.rotation.x = Math.PI; scene.add(root);   // LDraw is -Y up
+
+const VIEWS = [['High', 30, -35], ['Opposite', 18, 145], ['Front', 12, -20], ['Side', 14, 70]];
+function setView(lat, lon) {
+  const r = 2600, a = lat * Math.PI / 180, b = lon * Math.PI / 180;
+  cam.position.set(ctl.target.x + r * Math.cos(a) * Math.sin(b), ctl.target.y + r * Math.sin(a), ctl.target.z + r * Math.cos(a) * Math.cos(b));
+  ctl.update();
+}
+document.getElementById('views').insertAdjacentHTML('beforeend', VIEWS.map((v, i) => `<button id="v${i}">${v[0]}</button>`).join(''));
+VIEWS.forEach((v, i) => document.getElementById('v' + i).onclick = () => setView(v[1], v[2]));
+setView(22, -30);
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); cam.aspect = w / h;
+  cam.fov = w < h ? 48 : 32; cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+function b64(s) { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Int16Array(u.buffer); }
+
+async function getJSON(url) {
+  const res = await fetch(url); const reader = res.body.getReader(); const chunks = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; load.textContent = `Loading model… ${(got / 1e6).toFixed(1)} MB`; }
+  return JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+}
+
+const meshes = [];      // {mesh, list:[{g, m}]}
+let visible = [];
+const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+function apply() {
+  for (const {mesh, list} of meshes) {
+    list.forEach((it, k) => mesh.setMatrixAt(k, visible[it.g] ? it.m : zero));
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+}
+
+getJSON('model.json').then(d => {
+  const byPart = {};
+  for (const it of d.inst) (byPart[it[0]] ||= []).push(it);
+  const mat = new THREE.MeshLambertMaterial({side: THREE.DoubleSide});
+  const col = new THREE.Color();
+  for (const [part, list] of Object.entries(byPart)) {
+    const raw = b64(d.parts[part]); const pos = new Float32Array(raw.length);
+    for (let i = 0; i < raw.length; i++) pos[i] = raw[i] / 4;
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.computeVertexNormals();
+    const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+    const items = list.map((it, k) => {
+      const v = it.slice(3), m = new THREE.Matrix4();
+      m.set(v[3], v[4], v[5], v[0], v[6], v[7], v[8], v[1], v[9], v[10], v[11], v[2], 0, 0, 0, 1);
+      col.set(d.colours[it[1]] || '#888888');
+      if ([34, 35, 43].includes(it[1])) col.multiplyScalar(1.15);
+      mesh.setColorAt(k, col);
+      return {g: it[2], m};
+    });
+    meshes.push({mesh, list: items}); root.add(mesh);
+  }
+  visible = d.groups.map(() => true);
+  document.getElementById('secs').insertAdjacentHTML('beforeend', d.groups.map((g, i) => `<button id="s${i}" aria-pressed="true">${g.replace(/[&<>"']/g, '')}</button>`).join(''));
+  d.groups.forEach((g, i) => document.getElementById('s' + i).onclick = e => {
+    visible[i] = !visible[i]; e.currentTarget.setAttribute('aria-pressed', visible[i]); apply();
+  });
+  apply();
+  document.getElementById('sub').textContent = `LDraw build v0.1 · ${d.inst.length.toLocaleString()} parts · drag to orbit, pinch to zoom`;
+  load.hidden = true;
+}).catch(e => { load.textContent = 'Could not load the model.'; });
+
+(function tick() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(tick); })();
+}
+</script>
